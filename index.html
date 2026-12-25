@@ -1,47 +1,204 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>CommonMatias</title>
-    <style>
-      h1, h2{
-        color: white;
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>commonMatias</title>
+  <meta name="description" content="commonMatias, criador de conteúdo sobre tecnologia.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='20' fill='%231a1a1a'/%3E%3Crect x='28' y='32' width='32' height='36' rx='5' fill='%23ecebe8'/%3E%3Cpath d='M60 42h6a8 8 0 0 1 0 16h-6' fill='none' stroke='%23ecebe8' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #eef0f2;
+      --surface: #dfe3e7;
+      --text: #1c1f24;
+      --muted: #55595f;
+      --accent: #2f5f8a;
+      --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1a1a1a;
+        --surface: #262626;
+        --text: #ecebe8;
+        --muted: #a3a29e;
+        --accent: #8fb4d9;
       }
-      body{
-        background: #1E1D2D;
-        text-align: center;
+    }
 
-      }
-      .social{
-          padding: 80px 30px; /* espaço dentro */
-          text-align: center; /* centralizar */
-      }
-    </style>
-  </head>
-  <body>
-    <h1>CommonMatias</h1>
-    <h2>follow</h2>
-    <section class="social" aria-label="Redes sociais">
+    * { box-sizing: border-box; }
 
-  <a href="https://github.com/CommonMatias" target="_blank" rel="me noopener noreferrer" aria-label="GitHub">
-    <img src="https://cdn.simpleicons.org/github/181717" width="24" height="24" alt="" loading="lazy">
-  
-  </a>
-  <a href="https://youtube.com/@SEU_CANAL" target="_blank" rel="me noopener noreferrer" aria-label="YouTube">
-  <img src="https://cdn.simpleicons.org/youtube/FF0000" width="24" height="24" alt="" loading="lazy">
-</a>
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--serif);
+      font-size: 1.125rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
 
+    .page {
+      width: 100%;
+      max-width: 34rem;
+      margin: 0 auto;
+      padding: clamp(3rem, 11vw, 6rem) 1.5rem 3rem;
+    }
 
-<!--
-  <a href="https://instagram.com/SEU_USUARIO" target="_blank" rel="me noopener noreferrer" aria-label="Instagram">
-    <img src="https://cdn.simpleicons.org/instagram/E4405F" width="24" height="24" alt="" loading="lazy">
-  </a> 
+    /* Espaço da foto, com a marca de café em volta */
+    .avatar {
+      position: relative;
+      width: 6rem;
+      height: 6rem;
+      margin: 0 0 2.75rem;
+    }
+    .avatar__photo {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+    }
+    .avatar__mug {
+      width: 54%;
+      height: auto;
+      color: var(--text);
+    }
+    .avatar__img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .avatar__ring {
+      position: absolute;
+      inset: -0.9rem;
+      width: calc(100% + 1.8rem);
+      height: calc(100% + 1.8rem);
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2;
+      stroke-linecap: round;
+      opacity: 0.6;
+      pointer-events: none;
+    }
 
-  <a href="https://x.com/SEU_USUARIO" target="_blank" rel="me noopener noreferrer" aria-label="X">
-    <img src="https://cdn.simpleicons.org/x/000000" width="24" height="24" alt="" loading="lazy">
-  </a> -->
+    .title {
+      margin: 0;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: clamp(2.25rem, 10vw, 3.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .cursor {
+      color: var(--accent);
+      animation: blink 1.1s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
 
-    </section>
-  </body>
+    .tagline {
+      margin: 1.25rem 0 0;
+      font-size: 1.375rem;
+      font-style: italic;
+      line-height: 1.35;
+    }
+    .lead {
+      margin: 0.5rem 0 0;
+      color: var(--muted);
+    }
+
+    .links {
+      list-style: none;
+      margin: 3rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 1.25rem;
+    }
+    .links__item {
+      display: inline-block;
+      color: inherit;
+      font-size: 1.625rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.3em;
+      border-radius: 2px;
+      transition: text-decoration-color 0.15s, color 0.15s;
+    }
+    .links__item:hover,
+    .links__item:focus-visible {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+    .links__item:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 6px;
+    }
+
+    .footer {
+      margin: 4rem 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cursor { animation: none; }
+      .links__item { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+
+    <div class="avatar__photo">
+      <img class="avatar__img" src="commonmatias.jpg" alt="Foto de perfil de commonMatias">
+    </div> 
+    <div class="avatar">
+      <svg class="avatar__ring" viewBox="0 0 96 96" aria-hidden="true">
+        <path d="M48 4C72 3 91 24 90 50C89 76 68 92 44 91C23 90 6 71 7 48"/>
+      </svg>
+      <div class="avatar__photo">
+        <svg class="avatar__mug" viewBox="0 0 96 96" aria-hidden="true">
+          <rect x="22" y="26" width="38" height="44" rx="6" fill="currentColor"/>
+          <path d="M60 38h8a10 10 0 0 1 0 20h-8" fill="none" stroke="currentColor" stroke-width="6"/>
+        </svg>
+        <img class="avatar__img" src="foto.jpg" alt="Foto de perfil de commonMatias" onerror="this.remove()">
+      </div>
+    </div>
+
+    <h1 class="title">commonMatias<span class="cursor" aria-hidden="true">_</span></h1>
+    <p class="tagline">Criador de conteúdo sobre tecnologia e muito mais.</p>
+    <p class="lead">Software, Hardware, Rede, Cibersegurança, e outras coisas mais.</p>
+
+    <ul class="links">
+      <li><a class="links__item" href="https://www.youtube.com/@commonMatias" target="_blank" rel="me noopener noreferrer">YouTube</a></li>
+      <li><a class="links__item" href="https://github.com/CommonMatias" target="_blank" rel="me noopener noreferrer">GitHub</a></li>
+
+      <!-- Redes para ativar depois: tire o comentário do bloco desejado e troque o link.
+
+      <li><a class="links__item" href="https://instagram.com/SEU_USUARIO" target="_blank" rel="me noopener noreferrer">Instagram</a></li>
+      <li><a class="links__item" href="https://x.com/SEU_USUARIO" target="_blank" rel="me noopener noreferrer">X</a></li>
+      <li><a class="links__item" href="https://tiktok.com/@SEU_USUARIO" target="_blank" rel="me noopener noreferrer">TikTok</a></li>
+      <li><a class="links__item" href="https://bsky.app/profile/SEU_USUARIO" target="_blank" rel="me noopener noreferrer">Bluesky</a></li>
+      <li><a class="links__item" href="https://discord.gg/SEU_CONVITE" target="_blank" rel="me noopener noreferrer">Discord</a></li>
+
+      -->
+    </ul>
+
+    <p class="footer">© 2026 commonMatias</p>
+
+  </main>
+</body>
 </html>
+
